@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trip Zone Checker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      padding: 40px;
+      max-width: 500px;
+      margin: auto;
+    }
+    h2 {
+      color: #333;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: 500;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 5px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 25px;
+      width: 100%;
+      padding: 12px;
+      background-color: #4CAF50;
+      color: white;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    #result {
+      margin-top: 30px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Trip Zone Checker</h2>
+
+  <label for="pickupPin">Pickup PIN Code:</label>
+  <input type="text" id="pickupPin" placeholder="e.g. 500001" maxlength="6">
+
+  <label for="dropPin">Drop PIN Code:</label>
+  <input type="text" id="dropPin" placeholder="e.g. 503001" maxlength="6">
+
+  <button onclick="checkTripType()">Check Trip Type</button>
+
+  <div id="result"></div>
+
+  <script>
+    function getZone(pin) {
+      if (pin.startsWith("500")) return "Hyderabad";
+      else if (pin.startsWith("501")) return "Rangareddy";
+      else if (pin.startsWith("5020")) return "Medak";
+      else if (pin.startsWith("5030")) return "Nizamabad";
+      else if (pin.startsWith("504")) return "Adilabad";
+      else if (pin.startsWith("5050")) return "Karimnagar";
+      else if (pin.startsWith("5060")) return "Warangal";
+      else return "Free Zone";
+    }
+
+    function checkTripType() {
+      const pickup = document.getElementById("pickupPin").value.trim();
+      const drop = document.getElementById("dropPin").value.trim();
+      const result = document.getElementById("result");
+
+      if (pickup.length !== 6 || drop.length !== 6 || isNaN(pickup) || isNaN(drop)) {
+        result.innerHTML = "❌ Please enter valid 6-digit numeric PIN codes.";
+        result.style.color = "red";
+        return;
+      }
+
+      const pickupZone = getZone(pickup);
+      const dropZone = getZone(drop);
+
+      if (pickupZone === dropZone) {
+        result.innerHTML = `✅ Trip Type: <span style="color:green;">Local</span> (${pickupZone})`;
+      } else {
+        result.innerHTML = `🚗 Trip Type: <span style="color:red;">Outstation</span> (${pickupZone} → ${dropZone})`;
+      }
+    }
+  </script>
+
+</body>
+</html>
